@@ -27,14 +27,7 @@ public interface TrainableNetLayer extends NetLayer, NetOptimizable {
    * by the optimizer. */
   void initialize(RandomGenerator randomGenerator);
 
-  /** e.g. for dropout layer
-   * 
-   * @param isTraining */
-  default void setTraining(boolean isTraining) {
-    // TODO term "inference" !?
-  }
-
-  /** @return may also be of type Scalar */
+  /** @return may also be of type Scalar, or empty tensor, but never null */
   Tensor parameters();
 
   void setRegularization(NetRegularization netRegularization);

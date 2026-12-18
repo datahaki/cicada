@@ -12,6 +12,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.TensorZip;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.TensorRank;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.nrm.Vector2NormSquared;
@@ -111,7 +112,9 @@ public class RMSLayer implements TrainableNetLayer, Serializable {
 
   @Override
   public Tensor parameters() {
-    return gamma;
+    return Objects.isNull(gamma) //
+        ? Tensors.empty()
+        : gamma;
   }
 
   @Override

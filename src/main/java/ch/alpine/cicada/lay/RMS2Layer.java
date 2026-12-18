@@ -11,6 +11,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.nrm.Vector2NormSquared;
 import ch.alpine.tensor.red.Entrywise;
@@ -77,7 +78,9 @@ public class RMS2Layer implements TrainableNetLayer, Serializable {
 
   @Override
   public Tensor parameters() {
-    return gamma;
+    return Objects.isNull(gamma) //
+        ? Tensors.empty()
+        : gamma;
   }
 
   @Override

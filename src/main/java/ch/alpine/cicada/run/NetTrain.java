@@ -81,7 +81,7 @@ public class NetTrain {
       if (batch_size < n) {
         int rem = n % batch_size;
         if (rem != 0 && fuse) {
-          System.err.println("warning batch_size: " + rem + " != " + batch_size + " total=" + n);
+          // System.err.println("warning batch_size: " + rem + " != " + batch_size + " total=" + n);
           fuse = false;
         }
       }
