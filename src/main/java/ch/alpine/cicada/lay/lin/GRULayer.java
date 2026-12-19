@@ -141,7 +141,7 @@ public class GRULayer extends AbstractTrainableNetLayer {
     for (int t = 0; t < seqLen; ++t) {
       H = stepForward(H, X.get(Tensor.ALL, t));
       for (int b = 0; b < batchSize; ++b)
-        seqBuilders.get(b).append(H.ref(b)); // TODO append to self
+        seqBuilders.get(b).append(H.ref(b));
     }
     return Tensor.wrap(seqBuilders);
   }

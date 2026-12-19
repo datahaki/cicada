@@ -69,8 +69,9 @@ public class EmbeddingLayer extends AbstractTrainableNetLayer {
   @Override
   public Tensor back(Tensor gradOutput) {
     int index = Scalars.intValueExact((Scalar) inputCache);
-    gW = W.maps(Scalar::zero);
+    gW = W.maps(Scalar::zero); // TODO ideally numeric zero!
     gW.set(gradOutput::add, index); // TODO simplify later
+    // gW.set(gradOutput::add, index); // TODO can we just SET as is (not add)
     return Tensors.unmodifiableEmpty();
   }
 
