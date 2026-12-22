@@ -25,6 +25,9 @@ import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
+/** forward maps
+ * a matrix of dimensions [T x d_model]
+ * to a matrix of the same dimensions [T x d_model] */
 public class MultiHeadSelfAttentionLayer extends RopeNetLayer {
   public static TrainableNetLayer of(int d_model, int numHeads, int d_head, boolean causal, boolean rope) {
     return new MultiHeadSelfAttentionLayer(d_model, numHeads, d_head, causal, rope, 10000.0);

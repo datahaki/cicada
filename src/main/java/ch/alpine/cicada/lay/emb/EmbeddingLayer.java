@@ -5,19 +5,14 @@ import java.util.List;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.cicada.lay.AbstractTrainableNetLayer;
-import ch.alpine.cicada.lay.SlicedLayer;
-import ch.alpine.extern.Int;
 import ch.alpine.extern.Integers;
-import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.io.MathematicaFormat;
@@ -25,19 +20,14 @@ import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 
-/** embeds an integer between 0 and (v-1) to a continuous vector space of dimension d
+/** Embeds integers between 0 and (v-1) into a continuous vector space of dimension d.
  * 
- * backpropagation gives an empty vector
+ * Backpropagation stops at the embedding layer!
  * 
- * @see UnitVectorLayer
- * @see SlicedLayer
- * 
- * <p>inspired by
+ * inspired by
  * <a href="https://reference.wolfram.com/language/ref/EmbeddingLayer.html">EmbeddingLayer</a> */
 public class EmbeddingLayer extends AbstractTrainableNetLayer {
-  @PackageTestAccess
-  Tensor W;
-  // ---
+  private Tensor W;
   /** Dimensions: d_in, or batch_size x d_in */
   private transient Tensor inputCache;
   /** Dimensions: d_in x d_out */
@@ -54,36 +44,37 @@ public class EmbeddingLayer extends AbstractTrainableNetLayer {
   @Override
   public Tensor forward(Tensor x) {
     inputCache = x;
-    // returns dimensions: [x.length() * d]
-    int index = Scalars.intValueExact((Scalar) x);
-    return W.get(index);
+    return x.maps(s -> W.ref(Scalars.intValueExact(s)));
   }
 
   @Override
   public Tensor forwardBatch(Tensor X) {
-    Tensor Y = TensorMap.of(this::forward, X);
-    inputCache = X; // override
-    return Y;
+    inputCache = X;
+    return X.maps(s -> W.ref(Scalars.intValueExact(s)));
+  }
+
+  private void contrib(Tensor gradOutput, Tensor input) {
+    if (input instanceof Scalar s)
+      gW.set(gradOutput::add, s.number().intValue());
+    else {
+      int length = input.length();
+      for (int i = 0; i < length; ++i)
+        contrib(gradOutput.ref(i), input.ref(i));
+    }
   }
 
   @Override
   public Tensor back(Tensor gradOutput) {
-    int index = Scalars.intValueExact((Scalar) inputCache);
-    gW = W.maps(Scalar::zero); // TODO ideally numeric zero!
-    gW.set(gradOutput::add, index); // TODO simplify later
-    // gW.set(gradOutput::add, index); // TODO can we just SET as is (not add)
+    gW = W.maps(Scalar::zero);
+    contrib(gradOutput, inputCache);
     return Tensors.unmodifiableEmpty();
   }
 
   @Override
   public Tensor backBatch(Tensor gradOutput) {
     gW = W.maps(Scalar::zero);
-    int n = gradOutput.length();
-    Integers.requireEquals(n, inputCache.length());
-    Int myI = new Int();
-    gradOutput.stream() // gradient
-        .forEach(row -> gW.set(row::add, inputCache.Get(myI.getAndIncrement()).number().intValue()));
-    return Array.zeros(gradOutput.length(), 0);
+    contrib(gradOutput, inputCache);
+    return ConstantArray.of(Tensors.unmodifiableEmpty(), gradOutput.length());
   }
 
   @Override
@@ -114,6 +105,6 @@ public class EmbeddingLayer extends AbstractTrainableNetLayer {
 
   @Override
   public String toString() {
-    return MathematicaFormat.concise("ScalarEmbeddingLayer", Dimensions.of(W), netRegularization);
+    return MathematicaFormat.concise("EmbeddingLayer", Dimensions.of(W), netRegularization);
   }
 }
