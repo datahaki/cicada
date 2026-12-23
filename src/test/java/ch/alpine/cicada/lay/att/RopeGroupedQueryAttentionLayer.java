@@ -170,7 +170,6 @@ class RopeGroupedQueryAttentionLayer extends AbstractTrainableNetLayer {
       qHeadCaches.add(new QueryHeadCache(q, qRot, p, pv));
       pvs.add(pv);
     }
-    // TODO simplify
     return new StepCache(x, kvCaches, qHeadCaches, concatHeads(pvs));
   }
 

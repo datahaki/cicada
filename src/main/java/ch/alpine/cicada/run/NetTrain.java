@@ -63,6 +63,12 @@ public class NetTrain {
     runAsBatches(() -> trainingData, batch_size);
   }
 
+  private int trainingData_length = -1;
+
+  public int trainingData_length() {
+    return trainingData_length;
+  }
+
   public void runAsBatches(Supplier<TrainingData> supplier, int batch_size) {
     NetLayer netLayer = netModel.netLayer();
     LossFunction lossFunction = netModel.lossFunction();
@@ -74,9 +80,10 @@ public class NetTrain {
       Tensor xdata = trainingData.xdata();
       Tensor ydata = trainingData.ydata();
       final int n = xdata.length();
+      trainingData_length = n;
       if (n == 0) {
         System.err.println("trainingData is empty");
-        return;
+        break;
       }
       if (batch_size < n) {
         int rem = n % batch_size;
