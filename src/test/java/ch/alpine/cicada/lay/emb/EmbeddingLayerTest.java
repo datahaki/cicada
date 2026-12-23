@@ -2,6 +2,7 @@
 package ch.alpine.cicada.lay.emb;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -18,6 +19,23 @@ import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.d.DiscreteUniformDistribution;
 
 class EmbeddingLayerTest {
+  @Test
+  void test1() {
+    EmbeddingLayer singleEmbeddingLayer = new EmbeddingLayer(3, 2);
+    NetLayers.initialize(singleEmbeddingLayer);
+    assertThrows(Exception.class, () -> singleEmbeddingLayer.forward(Tensors.vector(3)));
+    singleEmbeddingLayer.forward(RealScalar.ONE);
+    singleEmbeddingLayer.back(Tensors.vector(.1, .2));
+  }
+
+  @Test
+  void testBatch2() {
+    EmbeddingLayer singleEmbeddingLayer = new EmbeddingLayer(3, 2);
+    NetLayers.initialize(singleEmbeddingLayer);
+    singleEmbeddingLayer.forwardBatch(Tensors.fromString("{1,0}"));
+    singleEmbeddingLayer.backBatch(Tensors.fromString("{{.2,.3},{.1,.4}}"));
+  }
+
   @Test
   void test() {
     EmbeddingLayer embeddingLayer = new EmbeddingLayer(3, 4);

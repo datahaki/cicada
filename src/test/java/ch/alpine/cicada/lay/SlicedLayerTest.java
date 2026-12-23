@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.cicada.lay.emb.DeprEmbeddingLayer;
+import ch.alpine.cicada.lay.emb.EmbeddingLayer;
 import ch.alpine.cicada.lay.emb.IdentityLayer;
 import ch.alpine.cicada.lay.str.Flatten1Layer;
 import ch.alpine.cicada.lay.str.TakeListLayer;
@@ -23,7 +23,7 @@ class SlicedLayerTest {
   void test() {
     NetLayer netLayer = SlicedLayer.of( //
         IdentityLayer.INSTANCE, //
-        new DeprEmbeddingLayer(5, 2), //
+        new EmbeddingLayer(5, 2), //
         IdentityLayer.INSTANCE);
     NetLayers.initialize(netLayer);
     Tensor x = Tensors.fromString("{0.2, 4, {0.1, 0.3}}");

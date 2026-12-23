@@ -33,7 +33,12 @@ public class EmbeddingLayer extends AbstractTrainableNetLayer {
   /** Dimensions: d_in x d_out */
   private transient Tensor gW;
 
-  /** @param v vocabulary size (total number of unique tokens)
+  /** The weight matrix has Dimensions [v x d]
+   * 
+   * Careful:
+   * the input arguments are swapped compared to Mathematica::EmbeddingLayer
+   * 
+   * @param v vocabulary size (total number of unique tokens)
    * @param d embedding dimension */
   public EmbeddingLayer(int v, int d) {
     Integers.requirePositive(v);
@@ -54,8 +59,8 @@ public class EmbeddingLayer extends AbstractTrainableNetLayer {
   }
 
   private void contrib(Tensor gradOutput, Tensor input) {
-    if (input instanceof Scalar s)
-      gW.set(gradOutput::add, s.number().intValue());
+    if (input instanceof Scalar scalar)
+      gW.set(gradOutput::add, scalar.number().intValue());
     else {
       int length = input.length();
       for (int i = 0; i < length; ++i)
