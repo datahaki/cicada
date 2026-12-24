@@ -31,11 +31,15 @@ public enum NetOptimizers {
       return netLayer -> new AdamOptimizer(netLayer, true, eta, scalars[0], scalars[1]);
     }
   },
-  /** 0.003, 0.9, 0.99 */
+  /** possible values are
+   * 0.003, 0.9, 0.99
+   * 0.001, 0.9, 0.999 */
   ADAM_W {
     @Override
     public NetOptimizerFactory with(Scalar eta, Scalar... scalars) {
-      return netLayer -> new AdamOptimizer(netLayer, false, eta, scalars[0], scalars[1]);
+      Scalar beta1 = 1 <= scalars.length ? scalars[0] : RealScalar.of(0.9);
+      Scalar beta2 = 2 <= scalars.length ? scalars[1] : RealScalar.of(0.999);
+      return netLayer -> new AdamOptimizer(netLayer, false, eta, beta1, beta2);
     }
   };
 
