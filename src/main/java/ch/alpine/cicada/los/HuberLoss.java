@@ -9,21 +9,25 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
+import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.Sign;
 
 public final class HuberLoss implements LossFunction, Serializable {
-  private final Scalar delta;
-  private final Scalar halfDeltaSquared;
+  public static LossFunction of(Scalar delta) {
+    return new HuberLoss(delta);
+  }
 
-  public static HuberLoss of(double delta) {
+  public static LossFunction of(Number delta) {
     return new HuberLoss(RealScalar.of(delta));
   }
 
-  public HuberLoss(Scalar delta) {
-    if (Sign.isNegativeOrZero(delta))
-      throw new IllegalArgumentException("delta must be positive: " + delta);
+  private final Scalar delta;
+  private final Scalar halfDeltaSquared;
+
+  private HuberLoss(Scalar delta) {
+    Sign.requirePositive(delta);
     this.delta = delta;
     this.halfDeltaSquared = delta.multiply(delta).multiply(Rational.HALF);
   }
@@ -71,6 +75,6 @@ public final class HuberLoss implements LossFunction, Serializable {
 
   @Override
   public String toString() {
-    return "HuberLoss[" + delta + "]";
+    return MathematicaFormat.concise("HuberLoss", delta);
   }
 }
