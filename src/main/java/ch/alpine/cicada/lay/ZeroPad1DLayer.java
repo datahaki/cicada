@@ -12,6 +12,7 @@ import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.ArrayPad;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.io.MathematicaFormat;
+import ch.alpine.tensor.num.Boole;
 
 public class ZeroPad1DLayer implements NetLayer, Serializable {
   private final int padLeft;
@@ -31,7 +32,7 @@ public class ZeroPad1DLayer implements NetLayer, Serializable {
     int rank = new Dimensions(tensor).rank();
     List<Integer> ante = new ArrayList<>(Collections.nCopies(rank, 0));
     List<Integer> post = new ArrayList<>(Collections.nCopies(rank, 0));
-    int lenDim = batch ? 1 : 0;
+    int lenDim = Boole.intValue(batch);
     ante.set(lenDim, padLeft);
     post.set(lenDim, padRight);
     return ArrayPad.of(tensor, ante, post);
