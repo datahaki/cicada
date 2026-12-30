@@ -257,13 +257,13 @@ public class DeprGroupedQueryAttentionLayer extends AbstractTrainableNetLayer {
 
   @Override // from TrainableNetLayer
   public Tensor parameters() {
-    return Tensors.byRef(Wq, Wk, Wv, Wo);
+    return Tensor.wrap(Wq, Wk, Wv, Wo);
   }
 
   @Override // from NetOptimizable
   public Tensor gradient(boolean decayInLoss) {
     Tensor regGrad = netRegularization.gradient(decayInLoss, parameters());
-    return Tensors.of( //
+    return Tensor.wrap( //
         gWq.add(regGrad.ref(0)), //
         gWk.add(regGrad.ref(1)), //
         gWv.add(regGrad.ref(2)), //

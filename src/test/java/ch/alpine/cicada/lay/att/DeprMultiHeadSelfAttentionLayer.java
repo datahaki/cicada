@@ -15,7 +15,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.TensorZip;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Join;
@@ -178,13 +177,13 @@ class DeprMultiHeadSelfAttentionLayer extends AbstractTrainableNetLayer {
 
   @Override
   public Tensor parameters() {
-    return Tensors.byRef(Wq, Wk, Wv, Wo);
+    return Tensor.wrap(Wq, Wk, Wv, Wo);
   }
 
   @Override
   public Tensor gradient(boolean decayInLoss) {
     Tensor regGrad = netRegularization.gradient(decayInLoss, parameters());
-    return Tensors.byRef( //
+    return Tensor.wrap( //
         gWq.add(regGrad.ref(0)), //
         gWk.add(regGrad.ref(1)), //
         gWv.add(regGrad.ref(2)), //

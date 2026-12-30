@@ -7,7 +7,7 @@ import java.util.random.RandomGenerator;
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.pdf.Permute;
+import ch.alpine.tensor.grp.Permute;
 
 public record TrainingData(Tensor xdata, Tensor ydata) {
   public TrainingData {

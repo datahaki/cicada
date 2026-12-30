@@ -22,14 +22,14 @@ public abstract class Masked1LossFunction implements LossFunction, Serializable 
     this.lossFunction = lossFunction;
   }
 
-  private Tensor maskScale(Tensor masks) {
+  private static Tensor maskScale(Tensor masks) {
     return TensorMap.of(Mean::ofVector, masks).maps(InvertUnlessZero.FUNCTION);
   }
 
   @Override
   public final NetLoss compute(Tensor prediction, Tensor target) {
     NetLoss netLoss = lossFunction.compute(prediction, target);
-    Scalar factor = (Scalar) maskScale(Tensors.of(inputCache().get(Tensor.ALL, MASK_COL))).Get(0);
+    Scalar factor = maskScale(Tensors.of(inputCache().get(Tensor.ALL, MASK_COL))).Get(0);
     return new NetLoss(netLoss.loss().multiply(factor), Times.of(factor, netLoss.gradOutput()));
   }
 
