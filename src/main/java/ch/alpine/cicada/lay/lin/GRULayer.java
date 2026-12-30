@@ -203,7 +203,7 @@ public class GRULayer extends AbstractTrainableNetLayer {
       gradHRec = res.nextGradHRec();
       gradInputs[t] = res.gradInput();
     }
-    return Tensors.byRef(gradInputs);
+    return Tensor.wrap(gradInputs);
   }
 
   @Override

@@ -1,8 +1,6 @@
 // code by jph
 package ch.alpine.cicada.lay.str;
 
-import java.util.List;
-
 import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -18,13 +16,13 @@ public enum SingletonLayer implements NetLayer {
 
     @Override
     public Tensor back(Tensor gradOutput) {
-      return Tensor.wrap(List.of(gradOutput));
+      return Tensor.wrap(gradOutput);
     }
   },
   ScalarToVector {
     @Override
     public Tensor forward(Tensor x) {
-      return Tensor.wrap(List.of(x));
+      return Tensor.wrap(x);
     }
 
     @Override

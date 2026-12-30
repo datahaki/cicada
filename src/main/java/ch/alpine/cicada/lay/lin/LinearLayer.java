@@ -8,7 +8,6 @@ import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.io.MathematicaFormat;
@@ -62,12 +61,12 @@ public class LinearLayer extends MatrixLayer {
 
   @Override // from ParametricLayer
   public Tensor parameters() {
-    return Tensors.byRef(super.parameters(), b);
+    return Tensor.wrap(super.parameters(), b);
   }
 
   @Override // from ParametricLayer
   public Tensor gradient(boolean decayInLoss) {
-    return Tensors.byRef(super.gradient(decayInLoss), gb);
+    return Tensor.wrap(super.gradient(decayInLoss), gb);
   }
 
   @Override // from ParametricLayer

@@ -12,7 +12,6 @@ import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
@@ -107,12 +106,12 @@ public enum NetLayers {
       }
       if (dimensions.rank() == 1 && 0 < dims.get(0)) {
         // promote vector to row matrix
-        list.add(Tensors.byRef(tensor));
+        list.add(Tensor.wrap(tensor));
         return;
       }
       if (dimensions.rank() == 0) {
         // promote scalar to 1x1 matrix
-        list.add(Tensors.byRef(Tensors.byRef(tensor)));
+        list.add(Tensor.wrap(Tensor.wrap(tensor)));
         return;
       }
     }

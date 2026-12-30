@@ -12,7 +12,6 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.VectorQ;
@@ -131,13 +130,13 @@ public class SwiGLULayer extends AbstractTrainableNetLayer {
 
   @Override // from ParametricLayer
   public Tensor parameters() {
-    return Tensors.byRef(W_gate, W_val, W_out);
+    return Tensor.wrap(W_gate, W_val, W_out);
   }
 
   @Override // from ParametricLayer
   public Tensor gradient(boolean decayInLoss) {
     Tensor regGrad = netRegularization.gradient(decayInLoss, parameters());
-    return Tensors.byRef( //
+    return Tensor.wrap( //
         gW_gate.add(regGrad.ref(0)), //
         gW_val.add(regGrad.ref(1)), //
         gW_out.add(regGrad.ref(2)));
