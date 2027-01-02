@@ -18,7 +18,7 @@ public enum CrossEntropyLoss {
       int k = Scalars.intValueExact((Scalar) target);
       Scalar loss = SafeLog.FUNCTION.apply(probabilities.Get(k)).negate();
       Tensor gradOutput = probabilities.copy();
-      gradOutput.set(RealScalar.MINUS_ONE::add, k);
+      gradOutput.set(RealScalar.NEGATIVE_ONE::add, k);
       return new NetLoss(loss, gradOutput);
     }
 
